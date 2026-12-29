@@ -37,14 +37,18 @@ class Finding {
 }
 
 class ReviewReport {
-  const ReviewReport({required this.lines, required this.findings});
+  const ReviewReport({
+    required this.lines,
+    required this.findings,
+    this.mode = 'heuristic',
+  });
 
   factory ReviewReport.fromJson(Map<String, Object?> json) {
     final findings = json['findings'];
     final lines = json['lines'];
     if (findings is! List<Object?> ||
         lines is! int ||
-        json['mode'] != 'heuristic') {
+        (json['mode'] != 'heuristic' && json['mode'] != 'live')) {
       throw const FormatException('Invalid review response');
     }
     final parsed = <Finding>[];
@@ -54,9 +58,14 @@ class ReviewReport {
       }
       parsed.add(Finding.fromJson(item));
     }
-    return ReviewReport(lines: lines, findings: List.unmodifiable(parsed));
+    return ReviewReport(
+      lines: lines,
+      findings: List.unmodifiable(parsed),
+      mode: json['mode']! as String,
+    );
   }
 
+  final String mode;
   final int lines;
   final List<Finding> findings;
 }

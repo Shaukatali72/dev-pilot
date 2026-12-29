@@ -31,6 +31,10 @@ class HttpReviewRepository implements ReviewRepository {
     try {
       final request = await client.postUrl(baseUri.resolve('/v1/reviews'));
       request.headers.contentType = ContentType.json;
+      const token = String.fromEnvironment('PORTFOLIO_ACCESS_TOKEN');
+      if (token.isNotEmpty && baseUri.scheme == 'https') {
+        request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      }
       request.write(jsonEncode({'code': code}));
       final response = await request.close().timeout(
         const Duration(seconds: 20),

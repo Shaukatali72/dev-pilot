@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dev_pilot/config/app_theme.dart';
+import 'package:dev_pilot/features/evaluation/evaluation_page.dart';
 import 'package:dev_pilot/features/review/controllers/review_controller.dart';
 import 'package:dev_pilot/features/review/models/review_report.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +40,15 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final report = state.report;
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          IconButton(
+            tooltip: 'Evaluation harness',
+            icon: const Icon(Icons.science_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => const EvaluationPage()),
+            ),
+          ),
+        ],
         title: const Row(
           children: [
             Icon(Icons.code, color: AppTheme.accent, size: 28),
@@ -68,6 +78,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
                 const SizedBox(height: 20),
                 if (report != null) ...[
                   const SizedBox(height: 24),
+                  Text('Mode: ${report.mode}'),
                   _Summary(report: report),
                   const SizedBox(height: 20),
                   Text(
@@ -155,7 +166,7 @@ class _ModeNotice extends StatelessWidget {
         SizedBox(width: 12),
         Expanded(
           child: Text(
-            'Heuristic review • advisory only. Use sample or non-sensitive code.',
+            'Advisory review. If configured, code may be sent to the AI provider. Only use non-sensitive samples.',
           ),
         ),
       ],
@@ -259,7 +270,7 @@ class FindingPage extends StatelessWidget {
         Text(finding.recommendation),
         const SizedBox(height: 24),
         const Text(
-          'This is a heuristic candidate. Review the source manually and verify with the Dart analyzer and tests.',
+          'This is an advisory candidate. Review the source manually and verify with the Dart analyzer and tests.',
         ),
       ],
     ),

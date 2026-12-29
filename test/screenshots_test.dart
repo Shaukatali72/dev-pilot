@@ -107,5 +107,11 @@ void main() {
     await tester.tap(find.text('Possible insecure HTTP transport'));
     await tester.pumpAndSettle();
     await _capture(tester, key, 'finding-detail');
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Evaluation harness'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'evaluation');
   }, skip: !captureEnabled);
 }
